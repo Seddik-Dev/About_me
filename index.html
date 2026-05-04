@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" data-i18n-meta="meta_description"
+        content="Seddik Zaker — Développeur Web Full Stack. Création d'expériences web modernes, performantes et élégantes." />
+    <title data-i18n-title="page_title">Seddik Zaker — Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div id="cur"></div>
+    <div id="cur2"></div>
+    <div id="progress"></div>
+    <div class="noise"></div>
+    <canvas id="bgc"></canvas>
+
+    <!-- Veil + Mobile Menu -->
+    <div class="veil" id="veil"></div>
+    <nav class="mob-menu" id="mobmenu">
+        <ul>
+            <li><a href="#about" onclick="closeM()" data-i18n="nav_about">À propos</a></li>
+            <li><a href="#skills" onclick="closeM()" data-i18n="nav_skills">Compétences</a></li>
+            <li><a href="#experience" onclick="closeM()" data-i18n="nav_experience">Expérience</a></li>
+            <li><a href="#projects" onclick="closeM()" data-i18n="nav_projects">Projets</a></li>
+            <li><a href="#contact" onclick="closeM()" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- NAV -->
+    <!-- NAV -->
+    <nav id="topnav">
+        <div class="nav-logo">SZ<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#about" data-i18n="nav_about">About</a></li>
+            <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+            <li><a href="#experience" data-i18n="nav_experience">Expérience</a></li>
+            <li><a href="#projects" data-i18n="nav_projects">Projets</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+
+        <!-- Language Switcher -->
+        <div class="lang-switcher" style="display:flex;gap:0.5rem;align-items:center;">
+            <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+            <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+            <button class="lang-btn" data-lang="ar" aria-label="العربية">ع</button>
+        </div>
+
+        <a href="mailto:seddikzaker11@gmail.com" class="nav-cta" data-i18n="nav_hire">Hire me</a>
+        <button class="ham" id="ham" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <main>
+
+        <!-- ═══ HERO ═══ -->
+        <section id="hero">
+            <div class="container hero-grid">
+                <!-- Left -->
+                <div>
+                    <div class="avail" data-i18n="hero_available">● Disponible pour de nouveaux projets</div>
+                    <div class="hlabel" data-i18n="hero_label">Full Stack Developer · Casablanca 🇲🇦</div>
+                    <h1 class="htitle">
+                        <span class="line"><span>Seddik</span></span>
+                        <span class="line"><span class="grad">Zaker</span></span>
+                        <span class="line"><span class="outline">Dev.</span></span>
+                    </h1>
+                    <p class="hdesc" data-i18n="hero_desc">Je conçois des expériences web <strong
+                            style="color:var(--text)">modernes, performantes et élégantes</strong> — du backend robuste
+                        aux interfaces qui marquent les esprits.</p>
+                    <div class="hactions">
+                        <a href="#projects" class="btn-p" data-i18n="hero_see_projects">Voir mes projets
+                            <span>→</span></a>
+                        <a href="mailto:seddikzaker11@gmail.com" class="btn-g" data-i18n="hero_contact">✉ Me
+                            contacter</a>
+                    </div>
+                    <div class="hstats">
+                        <div>
+                            <div class="stat-n"><em>2</em>+</div>
+                            <div class="stat-l" data-i18n="hero_exp_years">Ans d'expérience</div>
+                        </div>
+                        <div>
+                            <div class="stat-n"><em>10</em>+</div>
+                            <div class="stat-l" data-i18n="hero_tech">Technologies</div>
+                        </div>
+                        <div>
+                            <div class="stat-n"><em>∞</em></div>
+                            <div class="stat-l" data-i18n="hero_passion">Passion</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- right -->
+                <div class="hero-r">
+                    <div class="ring"></div>
+                    <div class="ring ring2"></div>
+                    <div class="ring ring3"></div>
+                    <div class="o1 orb"></div>
+                    <div class="o2 orb"></div>
+                    <div class="o3 orb"></div>
+                    <div class="hcard" id="hcard">
+                        <div class="hcard-top">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <div class="hcard-body">
+                            <span class="cl"><span class="ck">const</span> <span class="cc">dev</span> = {</span>
+                            <span class="cl"> <span class="ck">name</span>: <span class="cs">"Seddik
+                                    Zaker"</span>,</span>
+                            <span class="cl"> <span class="ck">role</span>: <span class="cs">"Full Stack
+                                    Dev"</span>,</span>
+                            <span class="cl"> <span class="ck">stack</span>: [<span class="cs">"React"</span>, <span
+                                    class="cs">"Laravel"</span>,</span>
+                            <span class="cl"> <span class="cs">"Angular"</span>, <span
+                                    class="cs">"Docker"</span>],</span>
+                            <span class="cl"> <span class="ck">passion</span>: <span class="cv">true</span>,</span>
+                            <span class="cl"> <span class="ck">available</span>: <span class="cv">true</span>,</span>
+                            <span class="cl"> <span class="ck">location</span>: <span class="cs">"Casablanca
+                                    🇲🇦"</span></span>
+                            <span class="cl">};</span>
+                            <span class="cl">&nbsp;</span>
+                            <span class="cl cm">// Let's build something great 🚀</span>
+                            <span class="cl typing"></span>
+                        </div>
+                        <div class="fbadge">
+                            <span>2+</span><span data-i18n="badge_years">Ans</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ═══ ABOUT ═══ -->
+        <section id="about">
+            <div class="container">
+                <div class="about-g">
+                    <div class="about-text rev-l">
+                        <div class="s-label" data-i18n="about_label">À propos</div>
+                        <h2 data-i18n="about_title">Passionné par le code,<br />obsédé par les détails.</h2>
+                        <p data-i18n="about_p1">Développeur <strong>Full Stack</strong> avec une formation solide en développement digital et
+                            DevOps, je crée des applications web complètes, de l'architecture serveur à l'interface
+                            utilisateur.</p>
+                        <p data-i18n="about_p2">Actuellement en poste chez <strong>MABORNE</strong> — fabricant de bornes tactiles — je
+                            développe des solutions web pour des équipements interactifs en environnement
+                            <strong>Agile</strong>, avec un fort accent sur la performance et l'UX.
+                        </p>
+                        <p data-i18n="about_p3">Rigoureux, curieux et toujours en veille technologique, je cherche à contribuer à des projets
+                            qui ont de l'impact.</p>
+                        <div class="about-tags">
+                            <span class="tag" data-i18n="tag_solver">Problem Solver</span>
+                            <span class="tag" data-i18n="tag_agile">Agile / Scrum</span>
+                            <span class="tag" data-i18n="tag_clean">Clean Code</span>
+                            <span class="tag" data-i18n="tag_ux">UX-driven</span>
+                            <span class="tag" data-i18n="tag_devops">DevOps mindset</span>
+                        </div>
+                    </div>
+                    <div class="about-cards">
+                        <div class="acard" style="transition-delay:.1s">
+                            <div class="aicon">🎓</div>
+                            <div>
+                                <h4 data-i18n="about_card1_title">Licence Full Stack & DevOps</h4>
+                                <p data-i18n="about_card1_desc">FSAC · 2024–2025</p>
+                            </div>
+                        </div>
+                        <div class="acard" style="transition-delay:.2s">
+                            <div class="aicon">💼</div>
+                            <div>
+                                <h4 data-i18n="about_card2_title">Développeur chez MABORNE</h4>
+                                <p data-i18n="about_card2_desc">Bornes tactiles & phygital · 2023–présent</p>
+                            </div>
+                        </div>
+                        <div class="acard" style="transition-delay:.3s">
+                            <div class="aicon">⚡</div>
+                            <div>
+                                <h4 data-i18n="about_card3_title">Technicien Développement Digital</h4>
+                                <p data-i18n="about_card3_desc">ISGI · 2021–2023</p>
+                            </div>
+                        </div>
+                        <div class="acard" style="transition-delay:.4s">
+                            <div class="aicon">🌍</div>
+                            <div>
+                                <h4 data-i18n="about_card4_title">Basé à Casablanca, Maroc</h4>
+                                <p data-i18n="about_card4_desc">Ouvert aux missions remote & on-site</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ═══ SKILLS ═══ -->
+        <section id="skills">
+            <div class="container">
+                <div class="sk-head rev">
+                    <div class="s-label" style="justify-content:center" data-i18n="skills_label">Compétences</div>
+                    <h2 data-i18n="skills_title">Technologies & Outils</h2>
+                    <p data-i18n="skills_desc">Une stack complète pour créer des produits web modernes, du front au back en passant par le
+                        DevOps.</p>
+                </div>
+                <div class="sk-grid">
+                    <div class="scat rev" style="transition-delay:.05s">
+                        <div class="scat-t"><span>⌨️</span> <span data-i18n="skills_cat_languages">Langages</span></div>
+                        <div class="pills"><span class="pill">HTML5</span><span class="pill">CSS3</span><span
+                                class="pill">JavaScript</span><span class="pill">PHP</span><span
+                                class="pill">Java</span><span class="pill">Python</span></div>
+                    </div>
+                    <div class="scat rev" style="transition-delay:.1s">
+                        <div class="scat-t"><span>⚛️</span> <span data-i18n="skills_cat_frameworks">Frameworks & Libs</span></div>
+                        <div class="pills"><span class="pill">ReactJS</span><span class="pill">Angular</span><span
+                                class="pill">Laravel</span><span class="pill">ExpressJS</span><span class="pill">Java
+                                JEE</span><span class="pill">Node.js</span></div>
+                    </div>
+                    <div class="scat rev" style="transition-delay:.15s">
+                        <div class="scat-t"><span>🎨</span> <span data-i18n="skills_cat_uiux">UI/UX & CSS</span></div>
+                        <div class="pills"><span class="pill">Tailwind CSS</span><span
+                                class="pill">Bootstrap</span><span class="pill">WordPress</span><span
+                                class="pill">Elementor</span><span class="pill">Divi</span></div>
+                    </div>
+                    <div class="scat rev" style="transition-delay:.2s">
+                        <div class="scat-t"><span>🗄️</span> <span data-i18n="skills_cat_databases">Bases de données</span></div>
+                        <div class="pills"><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span
+                                class="pill">MongoDB</span></div>
+                    </div>
+                    <div class="scat rev" style="transition-delay:.25s">
+                        <div class="scat-t"><span>🛠️</span> <span data-i18n="skills_cat_devops">DevOps & Gestion</span></div>
+                        <div class="pills"><span class="pill">Docker</span><span class="pill">GitLab</span><span
+                                class="pill">GitHub</span><span class="pill">Linux</span><span
+                                class="pill">Jira</span><span class="pill">Trello</span></div>
+                    </div>
+                    <div class="scat rev" style="transition-delay:.3s">
+                        <div class="scat-t"><span>🤝</span> <span data-i18n="skills_cat_soft">Soft Skills</span></div>
+                        <div class="pills">
+                            <span class="pill" data-i18n="skill_soft_teamwork">Travail en équipe</span><span
+                                class="pill" data-i18n="skill_soft_communication">Communication</span><span class="pill" data-i18n="skill_soft_adaptability">Adaptabilité</span><span
+                                class="pill" data-i18n="skill_soft_problem_solving">Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ═══ EXPERIENCE (FIXED) ═══ -->
+        <section id="experience">
+            <div class="container">
+
+                <!-- header above timeline -->
+                <div class="exp-header rev">
+                    <div class="s-label" data-i18n="exp_label">Expérience</div>
+                    <h2 class="shimmer-text" data-i18n="exp_title">Mon parcours professionnel</h2>
+                    <p data-i18n="exp_desc">Deux ans à transformer des idées en produits web concrets et performants.</p>
+                </div>
+
+                <!-- timeline — no more 2-column layout causing overflow -->
+                <div class="timeline">
+
+                    <div class="titem current" style="transition-delay:.1s">
+                        <div class="tdate">2023 — Présent <span class="badge-now" data-i18n="exp_badge_now">Actuel</span></div>
+                        <div class="trole glow-hover" data-i18n="exp_role_current">Développeur Web Full Stack</div>
+                        <div class="tco" data-i18n="exp_company_current">MABORNE — Fabricant de bornes tactiles & solutions phygitales</div>
+                        <div class="tdesc" data-i18n="exp_desc_current">Développement de solutions web embarquées pour bornes interactives.
+                            Optimisation des performances front-end et intégration de contenus phygitaux. Collaboration
+                            en équipe Agile sur des cycles de sprint réguliers, participation aux code reviews et
+                            amélioration continue des processus.</div>
+                        <div class="ttechs">
+                            <span class="ttech">React</span>
+                            <span class="ttech">Laravel</span>
+                            <span class="ttech">Docker</span>
+                            <span class="ttech">GitLab</span>
+                            <span class="ttech">Agile/Scrum</span>
+                            <span class="ttech">API REST</span>
+                        </div>
+                    </div>
+
+                    <div class="titem" style="transition-delay:.25s">
+                        <div class="tdate" data-i18n="exp_date_internship">Fév. 2023 — Mars 2023</div>
+                        <div class="trole glow-hover" data-i18n="exp_role_internship">Stagiaire Développeur Web Full Stack</div>
+                        <div class="tco" data-i18n="exp_company_internship">Direction Régionale de l'OFPPT — Casablanca</div>
+                        <div class="tdesc" data-i18n="exp_desc_internship">Conception et développement d'une application web d'archivage automatisant la
+                            recherche de procès-verbaux. Amélioration significative de la gestion documentaire interne
+                            grâce à une interface intuitive et un système de recherche avancé.</div>
+                        <div class="ttechs">
+                            <span class="ttech">PHP</span>
+                            <span class="ttech">Laravel</span>
+                            <span class="ttech">MySQL</span>
+                            <span class="ttech">Bootstrap</span>
+                            <span class="ttech">JavaScript</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ═══ PROJECTS ═══ -->
+        <section id="projects">
+            <div class="container">
+                <div class="proj-head rev">
+                    <div class="s-label" data-i18n="proj_label">Projets</div>
+                    <h2 data-i18n="proj_title">Ce que j'ai créé</h2>
+                    <p data-i18n="proj_desc">Des applications concrètes, du code qui tourne en production.</p>
+                </div>
+                <div class="pgrid">
+                    <div class="pcard pcard--lg rev" style="transition-delay:.1s">
+                        <div class="pvis">
+                            <div class="pbg pb1"></div><span class="pico">📁</span>
+                            <div class="plinks"><a href="#" class="plink">⌥</a><a href="#" class="plink">↗</a></div>
+                        </div>
+                        <div class="pcont">
+                            <div class="ptag" data-i18n="proj1_tag">Application Web · OFPPT</div>
+                            <div class="ptitle" data-i18n="proj1_title">Système d'Archivage Documentaire</div>
+                            <div class="pdesc" data-i18n="proj1_desc">Application web d'archivage automatisant la recherche de procès-verbaux
+                                et optimisant la gestion documentaire interne.</div>
+                            <div class="pstack">
+                                <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pcard pcard--sm rev" style="transition-delay:.2s">
+                        <div class="pvis">
+                            <div class="pbg pb2"></div><span class="pico">🖥️</span>
+                            <div class="plinks"><a href="#" class="plink">⌥</a><a href="#" class="plink">↗</a></div>
+                        </div>
+                        <div class="pcont">
+                            <div class="ptag" data-i18n="proj2_tag">Interface · Bornes Tactiles</div>
+                            <div class="ptitle" data-i18n="proj2_title">Solutions Web Phygitales</div>
+                            <div class="pdesc" data-i18n="proj2_desc">Interfaces web embarquées pour bornes interactives chez MABORNE,
+                                optimisées pour les écrans tactiles.</div>
+                            <div class="pstack"><span>React</span><span>Tailwind</span><span>API REST</span></div>
+                        </div>
+                    </div>
+                    <div class="pcard pcard--sm rev" style="transition-delay:.3s">
+                        <div class="pvis">
+                            <div class="pbg pb3"></div><span class="pico">⚡</span>
+                            <div class="plinks"><a href="#" class="plink">⌥</a><a href="#" class="plink">↗</a></div>
+                        </div>
+                        <div class="pcont">
+                            <div class="ptag" data-i18n="proj3_tag">Full Stack · Personnel</div>
+                            <div class="ptitle" data-i18n="proj3_title">App de Gestion de Projet</div>
+                            <div class="pdesc" data-i18n="proj3_desc">Dashboard avec suivi de tâches, gestion d'équipes et analytics en temps
+                                réel.</div>
+                            <div class="pstack"><span>Angular</span><span>ExpressJS</span><span>MongoDB</span></div>
+                        </div>
+                    </div>
+                    <div class="pcard pcard--lg rev" style="transition-delay:.4s">
+                        <div class="pvis">
+                            <div class="pbg pb4"></div><span class="pico">🛒</span>
+                            <div class="plinks"><a href="#" class="plink">⌥</a><a href="#" class="plink">↗</a></div>
+                        </div>
+                        <div class="pcont">
+                            <div class="ptag" data-i18n="proj4_tag">E-commerce · Full Stack</div>
+                            <div class="ptitle" data-i18n="proj4_title">Plateforme E-commerce</div>
+                            <div class="pdesc" data-i18n="proj4_desc">Application e-commerce complète avec gestion produits, panier, commandes
+                                et dashboard admin. Auth JWT + intégration paiement.</div>
+                            <div class="pstack">
+                                <span>Laravel</span><span>ReactJS</span><span>PostgreSQL</span><span>Docker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ═══ CONTACT ═══ -->
+        <section id="contact">
+            <div class="container">
+                <div class="ct-inner rev">
+                    <div class="s-label" style="justify-content:center" data-i18n="contact_label">Contact</div>
+                    <h2 data-i18n="contact_title">Construisons quelque chose<br /><span style="color:var(--accent)">d'exceptionnel</span>
+                        ensemble.</h2>
+                    <p data-i18n="contact_desc">Disponible pour des missions freelance, des opportunités full-time ou simplement échanger autour
+                        d'un projet ambitieux.</p>
+                    <div class="ct-links">
+                        <a href="mailto:seddikzaker11@gmail.com" class="clink">✉️ seddikzaker11@gmail.com</a>
+                        <a href="https://github.com/seddikzaker" target="_blank" class="clink">⌥ GitHub</a>
+                        <a href="https://linkedin.com/in/seddikzaker" target="_blank" class="clink">💼 LinkedIn</a>
+                        <a href="tel:0762571130" class="clink">📞 0762 571 130</a>
+                    </div>
+                    <a href="mailto:seddikzaker11@gmail.com" class="cemail">seddikzaker11@gmail.com</a>
+                    <div class="cloc" data-i18n="contact_location">📍 Oulfa, 20220 Casablanca · Maroc</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p data-i18n="footer">Conçu & développé par <span>Seddik Zaker</span> · 2026 · Casablanca 🇲🇦</p>
+        </div>
+    </footer>
+    <script src="lang.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        // Auto-detect language on first visit
+        if (!localStorage.getItem('preferredLang')) {
+            const browserLang = navigator.language.slice(0, 2);
+            const supportedLangs = ['fr', 'en', 'ar'];
+            const defaultLang = supportedLangs.includes(browserLang) ? browserLang : 'fr';
+            setLanguage(defaultLang);
+        }
+    </script>
+
+
+</body>
+
+</html>
